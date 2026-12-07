@@ -1,0 +1,18 @@
+/* A transparent real-time character replaces Luma's atlas portrait only once
+   her actual GLB has loaded. Game text, clues and controls remain accessible. */
+#luma3d-layer{position:absolute;pointer-events:none;z-index:0;overflow:visible;filter:drop-shadow(0 10px 15px #07142655);opacity:0;transition:opacity .25s ease}
+#luma3d-layer[hidden]{display:none}
+#luma3d-canvas{display:block;width:100%;height:100%;background:transparent;pointer-events:none}
+#stage.luma3d-visible #luma3d-layer{opacity:1}
+#stage.luma3d-visible #mentor-art{visibility:hidden}
+/* The prior rendered movie includes a different Luma; do not show two guides. */
+#stage.luma3d-visible #motion-scene{opacity:0;visibility:hidden}
+@media(prefers-reduced-motion:reduce){#luma3d-layer{transition:none}}
+/* Full-body 3D needs a wider frame than the old square portrait sprite. */
+#stage.luma3d-visible #mentor-art{left:3vw;width:35vw;height:45vh;bottom:29vh;top:auto;max-height:none}
+body[data-training=true] #stage.luma3d-visible #mentor-art{left:3vw;width:38vw;height:38vh;bottom:32vh;top:auto;max-height:none}
+@media(max-width:650px){
+  #stage.luma3d-visible #mentor-art{left:0;width:49vw;height:235px;top:220px;bottom:auto}
+  body[data-training=true] #stage{min-height:880px}
+  body[data-training=true] #stage.luma3d-visible #mentor-art{left:0;width:53vw;height:250px;top:270px;bottom:auto}
+}
